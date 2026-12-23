@@ -1,0 +1,349 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Global Hardened Primitives ──
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'godboat.ch@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ── Entity Validation Blueprints ──
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll([
+          'title', 'content', 'category', 'isPinned', 'isPublished',
+          'authorId', 'authorName', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'content', 'category', 'isPinned', 'isPublished',
+          'authorId', 'authorName', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 2000
+        && data.category is string && data.category in ['ทั่วไป', 'รับสมัคร', 'กิจกรรม', 'ด่วน']
+        && data.isPinned is bool
+        && data.isPublished is bool
+        && isValidId(data.authorId)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActivity(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'scheduleText', 'location', 'activityType',
+          'status', 'imageKey', 'registrationUrl', 'isPublished', 'authorId',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'description', 'scheduleText', 'location', 'activityType',
+          'status', 'imageKey', 'registrationUrl', 'isPublished', 'authorId',
+          'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 1200
+        && data.scheduleText is string && data.scheduleText.size() >= 1 && data.scheduleText.size() <= 120
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 120
+        && data.activityType is string && data.activityType in ['เวิร์กชอป', 'แฮกกาธอน', 'Pitching', 'มีตติ้ง']
+        && data.status is string && data.status in ['เปิดลงทะเบียน', 'เร็วๆ นี้', 'เสร็จสิ้น']
+        && data.imageKey is string && data.imageKey in ['workspace', 'pitch', 'agritech', 'campus', 'hackathon', 'none']
+        && data.registrationUrl is string && data.registrationUrl.size() <= 500
+        && data.isPublished is bool
+        && isValidId(data.authorId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'title', 'tagline', 'description', 'category', 'teamName',
+          'academicYear', 'imageKey', 'demoUrl', 'isPublished', 'authorId',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'tagline', 'description', 'category', 'teamName',
+          'academicYear', 'imageKey', 'demoUrl', 'isPublished', 'authorId',
+          'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.tagline is string && data.tagline.size() >= 1 && data.tagline.size() <= 220
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 1500
+        && data.category is string && data.category in ['AgriTech', 'EdTech', 'Campus App', 'HealthTech', 'Business Model', 'อื่น ๆ']
+        && data.teamName is string && data.teamName.size() >= 1 && data.teamName.size() <= 80
+        && data.academicYear is string && data.academicYear.size() >= 1 && data.academicYear.size() <= 20
+        && data.imageKey is string && data.imageKey in ['agritech', 'campus', 'pitch', 'workspace', 'hackathon', 'none']
+        && data.demoUrl is string && data.demoUrl.size() <= 500
+        && data.isPublished is bool
+        && isValidId(data.authorId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMemberTask(data) {
+      return data.keys().hasAll([
+          'title', 'details', 'assigneeName', 'division', 'dueDate',
+          'priority', 'status', 'progress', 'visibility', 'ownerId',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'details', 'assigneeName', 'division', 'dueDate',
+          'priority', 'status', 'progress', 'visibility', 'ownerId',
+          'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.details is string && data.details.size() <= 1000
+        && data.assigneeName is string && data.assigneeName.size() >= 1 && data.assigneeName.size() <= 80
+        && data.division is string && data.division in ['Tech & Dev', 'Design & Creative', 'Marketing & PR', 'Business & Pitch', 'Operations']
+        && data.dueDate is string && data.dueDate.size() >= 1 && data.dueDate.size() <= 40
+        && data.priority is string && data.priority in ['high', 'medium', 'low']
+        && data.status is string && data.status in ['todo', 'in_progress', 'review', 'done', 'archived']
+        && data.progress is number && data.progress >= 0 && data.progress <= 100
+        && data.visibility is string && data.visibility == 'club'
+        && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClubSetting(data) {
+      return data.keys().hasAll([
+          'googleFormUrl', 'instagramHandle', 'instagramUrl', 'lineId',
+          'lineUrl', 'recruitmentOpen', 'recruitmentTerm', 'isPublished',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'googleFormUrl', 'instagramHandle', 'instagramUrl', 'lineId',
+          'lineUrl', 'recruitmentOpen', 'recruitmentTerm', 'isPublished',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.googleFormUrl is string && data.googleFormUrl.size() <= 500
+        && data.instagramHandle is string && data.instagramHandle.size() >= 1 && data.instagramHandle.size() <= 80
+        && data.instagramUrl is string && data.instagramUrl.size() <= 500
+        && data.lineId is string && data.lineId.size() >= 1 && data.lineId.size() <= 80
+        && data.lineUrl is string && data.lineUrl.size() <= 500
+        && data.recruitmentOpen is bool
+        && data.recruitmentTerm is string && data.recruitmentTerm.size() >= 1 && data.recruitmentTerm.size() <= 80
+        && data.isPublished is bool
+        && isValidId(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['grantedBy', 'createdAt'])
+        && isValidId(data.grantedBy)
+        && data.createdAt is timestamp;
+    }
+
+    // ── Collection: announcements ──
+    match /announcements/{announcementId} {
+      allow get: if isValidId(announcementId) && (
+        existing().isPublished == true || isAdmin()
+      );
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(announcementId)
+        && isValidAnnouncement(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(announcementId)
+        && isValidAnnouncement(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            existing().authorId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'category', 'isPinned', 'isPublished', 'updatedAt'])
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'category', 'isPinned', 'isPublished', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(announcementId)
+        && (existing().authorId == request.auth.uid || isAdmin());
+    }
+
+    // ── Collection: activities ──
+    match /activities/{activityId} {
+      allow get: if isValidId(activityId) && (
+        existing().isPublished == true || isAdmin()
+      );
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(activityId)
+        && isValidActivity(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(activityId)
+        && isValidActivity(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            existing().authorId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'scheduleText', 'location', 'activityType', 'status', 'imageKey', 'registrationUrl', 'isPublished', 'updatedAt'])
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'scheduleText', 'location', 'activityType', 'status', 'imageKey', 'registrationUrl', 'isPublished', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(activityId)
+        && (existing().authorId == request.auth.uid || isAdmin());
+    }
+
+    // ── Collection: projects ──
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (
+        existing().isPublished == true || isAdmin()
+      );
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            existing().authorId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'tagline', 'description', 'category', 'teamName', 'academicYear', 'imageKey', 'demoUrl', 'isPublished', 'updatedAt'])
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'tagline', 'description', 'category', 'teamName', 'academicYear', 'imageKey', 'demoUrl', 'isPublished', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(projectId)
+        && (existing().authorId == request.auth.uid || isAdmin());
+    }
+
+    // ── Collection: memberTasks (Internal Club Work Schedule & Tracker) ──
+    match /memberTasks/{taskId} {
+      allow get: if isSignedIn()
+        && isValidId(taskId)
+        && (existing().visibility == 'club' || existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn()
+        && (existing().visibility == 'club' || existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(taskId)
+        && isValidMemberTask(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status != 'archived'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(taskId)
+        && isValidMemberTask(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Task owner full edit (locked once terminal status 'archived')
+          (
+            existing().ownerId == request.auth.uid &&
+            existing().status != 'archived' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'details', 'assigneeName', 'division', 'dueDate', 'priority', 'status', 'progress', 'updatedAt'])
+          ) ||
+          // Tier 2: Fellow club member can update status/progress on active club tasks
+          (
+            existing().visibility == 'club' &&
+            existing().status != 'archived' &&
+            incoming().status != 'archived' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'progress', 'updatedAt'])
+          ) ||
+          // Admin override
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'details', 'assigneeName', 'division', 'dueDate', 'priority', 'status', 'progress', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(taskId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // ── Collection: clubSettings ──
+    match /clubSettings/{settingId} {
+      allow get: if isValidId(settingId) && (resource == null || existing().isPublished == true || isAdmin());
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && isValidClubSetting(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && isValidClubSetting(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'googleFormUrl', 'instagramHandle', 'instagramUrl', 'lineId',
+          'lineUrl', 'recruitmentOpen', 'recruitmentTerm', 'isPublished',
+          'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // ── Collection: admins ──
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && (adminId == request.auth.uid || isAdmin());
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(adminId)
+        && isValidAdminRecord(incoming())
+        && incoming().grantedBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(adminId);
+    }
+  }
+}

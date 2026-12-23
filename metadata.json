@@ -1,0 +1,6 @@
+{
+  "name": "KKU Startup — มหาวิทยาลัยขอนแก่น",
+  "description": "เว็บไซต์อย่างเป็นทางการของชุมนุม KKU Startup มหาวิทยาลัยขอนแก่น ศูนย์รวมข่าวประกาศ กิจกรรม ผลงานนักศึกษา การรับสมัครสมาชิก และระบบติดตามตารางงานของคนในชุมนุม",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
