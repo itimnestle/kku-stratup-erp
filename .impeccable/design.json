@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T00:00:00Z",
+  "title": "Design System: KKU Startup ERP",
+  "extensions": {
+    "colorMeta": {
+      "brand": { "role": "primary", "displayName": "Club Brick", "canonical": "oklch(53.9% 0.179 33.1)", "tonalRamp": ["#260000", "#4b0200", "#721d0c", "#9c3824", "#bc5d49", "#da8471", "#fdb2a1", "#ffddce"] },
+      "brand-hover": { "role": "primary", "displayName": "Brick Pressed", "canonical": "oklch(48.1% 0.160 33.3)", "tonalRamp": ["#260000", "#4b0200", "#721e0c", "#9c3824", "#bc5d49", "#da8471", "#fdb2a0", "#ffddce"] },
+      "brand-ink": { "role": "primary", "displayName": "Brick Ink", "canonical": "oklch(45.8% 0.152 33.5)", "tonalRamp": ["#260000", "#4b0200", "#721e0c", "#9c3824", "#bc5d49", "#da8470", "#fdb2a0", "#ffddce"] },
+      "brand-soft": { "role": "primary", "displayName": "Brick Wash", "canonical": "oklch(94.3% 0.021 43.9)", "tonalRamp": ["#130805", "#2d211c", "#4a3c37", "#685a54", "#897a73", "#aa9b94", "#d4c3bd", "#fbeae3"] },
+      "brand-on-ink": { "role": "primary", "displayName": "Brick on Ink", "canonical": "#ff9b80", "note": "Counts inside the next plate's chips only; brand red lifted for 8:1 on ink." },
+      "go": { "role": "secondary", "displayName": "Go Green", "canonical": "oklch(48.1% 0.114 154.9)", "tonalRamp": ["#001400", "#003108", "#005022", "#0e7040", "#3b915f", "#61b380", "#96daad", "#c7fed9"] },
+      "go-soft": { "role": "secondary", "displayName": "Go Wash", "canonical": "oklch(95.0% 0.021 161.5)", "tonalRamp": ["#040e08", "#1b2721", "#36433c", "#54615a", "#738179", "#94a39a", "#bcccc3", "#e3f3ea"] },
+      "ink": { "role": "neutral", "displayName": "Sign Ink", "canonical": "oklch(23.1% 0.008 274.6)", "tonalRamp": ["#0a0b0f", "#232428", "#3e3f44", "#5c5d62", "#7c7d82", "#9d9ea3", "#c6c7cc", "#edeef4"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink Two", "canonical": "oklch(40.5% 0.012 267.2)", "tonalRamp": ["#090b10", "#21242a", "#3d4046", "#5a5e65", "#7a7d85", "#9b9ea6", "#c4c7d0", "#ebeef7"] },
+      "ink-3": { "role": "neutral", "displayName": "Ink Three", "canonical": "oklch(53.8% 0.013 269.4)", "tonalRamp": ["#090b11", "#21242a", "#3d4047", "#5b5d65", "#7a7d85", "#9b9ea7", "#c4c7d0", "#ebeef8"] },
+      "paper": { "role": "neutral", "displayName": "Sign White", "canonical": "oklch(100% 0 0)", "tonalRamp": ["#0b0b0b", "#242424", "#404040", "#5d5d5d", "#7d7d7d", "#9e9e9e", "#c7c7c7", "#eeeeee"] },
+      "ground": { "role": "neutral", "displayName": "Campus Ground", "canonical": "oklch(95.8% 0.004 91.4)", "tonalRamp": ["#0c0b09", "#252422", "#40403d", "#5e5d5b", "#7e7d7a", "#9f9e9b", "#c8c7c4", "#efeeeb"] },
+      "ground-2": { "role": "neutral", "displayName": "Ground Two", "canonical": "oklch(93.1% 0.005 95.1)", "tonalRamp": ["#0c0b09", "#252421", "#40403d", "#5e5e5a", "#7e7d7a", "#9f9e9b", "#c8c7c3", "#efeeea"] },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "oklch(89.1% 0.007 97.4)", "tonalRamp": ["#0c0b08", "#252420", "#41403c", "#5e5e59", "#7e7d79", "#9f9e9a", "#c8c7c2", "#f0efe9"] },
+      "rule-soft": { "role": "neutral", "displayName": "Soft Rule", "canonical": "oklch(93.7% 0.005 95.1)", "tonalRamp": ["#0c0b09", "#252421", "#40403d", "#5e5e5a", "#7e7d7a", "#9f9e9b", "#c8c7c3", "#efeeea"] }
+    },
+    "typographyMeta": {
+      "figure-live": { "displayName": "Live figure", "purpose": "Check-in counter on the attendance plate." },
+      "figure-display": { "displayName": "Display figure", "purpose": "Club balance and event headcounts." },
+      "headline-lg": { "displayName": "Headline (desktop)", "purpose": "Page title from 768px." },
+      "plate-title-lg": { "displayName": "Plate title (desktop)", "purpose": "Next plate statement from 768px." },
+      "headline": { "displayName": "Headline", "purpose": "Page title on phones; one per page." },
+      "plate-title": { "displayName": "Plate title", "purpose": "Next plate statement on phones." },
+      "figure-time": { "displayName": "Time figure", "purpose": "Event start time on the departures board." },
+      "title-sheet": { "displayName": "Sheet title", "purpose": "Heading of a bottom or side sheet." },
+      "figure-amount": { "displayName": "Amount figure", "purpose": "Card amounts; person name and announcement title in detail views." },
+      "section": { "displayName": "Section", "purpose": "Section heads, optionally with a count bubble." },
+      "title-lg": { "displayName": "Title large", "purpose": "Team names, empty-state titles, sheet subjects." },
+      "title": { "displayName": "Title", "purpose": "Card and event titles." },
+      "title-sm": { "displayName": "Title small", "purpose": "Task rows and the logo wordmark." },
+      "body": { "displayName": "Body", "purpose": "Default text, inputs, descriptions (max 62ch), rail labels." },
+      "control": { "displayName": "Control", "purpose": "Filter tabs, toasts, empty-state body, inline links." },
+      "body-sm": { "displayName": "Body small", "purpose": "Small buttons, plate chips, secondary values." },
+      "meta": { "displayName": "Meta", "purpose": "Card meta lines, event place, medium Status pills." },
+      "label": { "displayName": "Label", "purpose": "Form field labels; hints and errors at the same size." },
+      "small": { "displayName": "Small", "purpose": "Tags, small Status, route stop labels, role lines. Badges and meta only." },
+      "small-figure": { "displayName": "Small figure", "purpose": "Count bubbles, document numbers, currency units. Badges and meta only." },
+      "micro": { "displayName": "Micro", "purpose": "Route stop sub-labels and bottom-bar tab labels only." }
+    },
+    "shadows": [
+      { "name": "panel", "value": "0 1px 2px rgb(28 29 33 / 0.04)", "purpose": "Every card and panel at rest." },
+      { "name": "lift", "value": "0 1px 2px rgb(28 29 33 / 0.05), 0 12px 28px -14px rgb(28 29 33 / 0.28)", "purpose": "Hover on clickable cards, and toasts." },
+      { "name": "sheet", "value": "0 -12px 48px -16px rgb(28 29 33 / 0.35)", "purpose": "Bottom and side sheets over a 45% ink scrim." },
+      { "name": "stroke-rule", "value": "inset 0 0 0 1.5px var(--color-rule)", "purpose": "Input and secondary button stroke at rest." },
+      { "name": "stroke-focus", "value": "inset 0 0 0 2px var(--color-ink)", "purpose": "Input focus stroke." },
+      { "name": "focus-ring", "value": "outline: 2.5px solid var(--color-brand); outline-offset: 2px", "purpose": "Keyboard focus on any control." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The single easing curve for entrances." },
+      { "name": "rise-in", "value": "360ms ease-out-expo, translateY(10px) to 0", "purpose": "Next plate and toasts arriving." },
+      { "name": "pop-in", "value": "360ms ease-out-expo, scale 0.8 to 1.04 to 1", "purpose": "A Status that was just decided." },
+      { "name": "settle-out", "value": "420ms ease-out-expo after 700ms, fade and rise 6px", "purpose": "A row leaving a queue after a decision." },
+      { "name": "sheet-in", "value": "320ms ease-out-expo; from the right on desktop, up 40px on phones", "purpose": "Sheets opening." },
+      { "name": "control-transition", "value": "150ms; press scale 0.98", "purpose": "Button colour, stroke and press feedback." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one thing to do next: approve, submit, write a request. One per decision.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>อนุมัติ</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 18px; border: 0; border-radius: 14px; font-family: Anuphan, system-ui, sans-serif; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 150ms, box-shadow 150ms, color 150ms, transform 150ms; } .ds-btn svg { width: 19px; height: 19px; flex-shrink: 0; } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 2.5px solid var(--color-brand, #c0361a); outline-offset: 2px; } .ds-btn-primary { background: var(--color-brand, #c0361a); color: #fff; } .ds-btn-primary:hover { background: var(--color-brand-hover, #a52d14); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every alternative: reject, cancel, navigate. White with a rule stroke.",
+      "html": "<button class=\"ds-btn2\">ไม่อนุมัติ</button>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--color-paper, #fff); color: var(--color-ink, #1c1d21); box-shadow: inset 0 0 0 1.5px var(--color-rule, #dcdbd6); font-family: Anuphan, system-ui, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; transition: box-shadow 150ms, transform 150ms; } .ds-btn2:hover { box-shadow: inset 0 0 0 1.5px var(--color-ink-3, #6b6e76); } .ds-btn2:active { transform: scale(0.98); } .ds-btn2:focus-visible { outline: 2.5px solid var(--color-brand, #c0361a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above, 50px white field with an inset rule stroke; ink stroke on focus, brick on error.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">รายการ<span class=\"ds-req\">*</span></span><input class=\"ds-input\" placeholder=\"เช่น ค่าอาหารว่าง เวิร์กชอป\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: Anuphan, system-ui, sans-serif; } .ds-field-label { font-size: 14px; font-weight: 600; color: var(--color-ink-2, #464950); } .ds-req { margin-left: 2px; color: var(--color-brand, #c0361a); } .ds-input { width: 100%; min-height: 50px; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--color-paper, #fff); box-shadow: inset 0 0 0 1.5px var(--color-rule, #dcdbd6); font: inherit; font-size: 16px; color: var(--color-ink, #1c1d21); caret-color: var(--color-brand, #c0361a); transition: box-shadow 140ms ease; } .ds-input::placeholder { color: var(--color-ink-3, #6b6e76); } .ds-input:hover { box-shadow: inset 0 0 0 1.5px #c3c2bc; } .ds-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--color-ink, #1c1d21); } .ds-input[aria-invalid='true'] { box-shadow: inset 0 0 0 2px var(--color-brand, #c0361a); }"
+    },
+    {
+      "name": "Status and Tags",
+      "kind": "chip",
+      "refersTo": "status-go",
+      "description": "Green only for done; pending and rejected are neutral grey with a clock or an X; brick wash only for attention.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-pill ds-go\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>อนุมัติแล้ว</span><span class=\"ds-pill ds-neutral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>รอพิจารณา</span><span class=\"ds-pill ds-neutral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>ไม่อนุมัติ</span><span class=\"ds-tag ds-brand\">พรุ่งนี้</span><span class=\"ds-meta\">ธนกร · 21 ธ.ค.</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: Anuphan, system-ui, sans-serif; } .ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; font-size: 14.5px; font-weight: 600; white-space: nowrap; } .ds-pill svg { width: 16px; height: 16px; } .ds-go { background: var(--color-go-soft, #e3f3ea); color: var(--color-go, #0f7040); } .ds-neutral { background: var(--color-ground-2, #e9e8e4); color: var(--color-ink-2, #464950); } .ds-tag { display: inline-flex; padding: 2px 10px; border-radius: 9999px; font-size: 13.5px; font-weight: 600; } .ds-brand { background: var(--color-brand-soft, #f9e8e1); color: var(--color-brand-ink, #9a2a12); } .ds-meta { font-size: 13.5px; color: var(--color-ink-3, #6b6e76); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Approval Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White 20px panel: ink pictogram, title, meta, tabular amount aside, then a red approve beside an outline reject.",
+      "html": "<article class=\"ds-card\"><header class=\"ds-card-head\"><span class=\"ds-picto\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg></span><div class=\"ds-card-text\"><h3>ค่าอาหารว่าง Startup Weekend</h3><p>ใบเบิก · ธนกร วงศ์ใหญ่ · 23 ธ.ค.</p></div><div class=\"ds-amount\">6,400<span>บาท</span></div></header><footer class=\"ds-card-foot\"><button class=\"ds-a\">อนุมัติ</button><button class=\"ds-r\">ไม่อนุมัติ</button></footer></article>",
+      "css": ".ds-card { max-width: 360px; background: var(--color-paper, #fff); border-radius: 20px; box-shadow: 0 1px 2px rgb(28 29 33 / 0.04); font-family: Anuphan, system-ui, sans-serif; color: var(--color-ink, #1c1d21); transition: box-shadow 200ms; } .ds-card:hover { box-shadow: 0 1px 2px rgb(28 29 33 / 0.05), 0 12px 28px -14px rgb(28 29 33 / 0.28); } .ds-card-head { display: flex; align-items: flex-start; gap: 14px; padding: 20px 20px 16px; } .ds-picto { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px; background: var(--color-ink, #1c1d21); color: #fff; } .ds-picto svg { width: 22px; height: 22px; } .ds-card-text { flex: 1; min-width: 0; } .ds-card-text h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.375; } .ds-card-text p { margin: 2px 0 0; font-size: 14.5px; color: var(--color-ink-3, #6b6e76); } .ds-amount { text-align: right; font-size: 20px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums lining-nums; } .ds-amount span { display: block; font-size: 13px; font-weight: 500; color: var(--color-ink-3, #6b6e76); } .ds-card-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px 20px; } .ds-card-foot button { height: 48px; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; } .ds-a { background: var(--color-brand, #c0361a); color: #fff; } .ds-a:hover { background: var(--color-brand-hover, #a52d14); } .ds-r { background: #fff; color: var(--color-ink, #1c1d21); box-shadow: inset 0 0 0 1.5px var(--color-rule, #dcdbd6); } .ds-r:hover { box-shadow: inset 0 0 0 1.5px var(--color-ink-3, #6b6e76); } .ds-card-foot button:focus-visible { outline: 2.5px solid var(--color-brand, #c0361a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Route Line",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Stops a request passes through: green check done, brick ring now, grey X stopped, rule ring to come.",
+      "html": "<ol class=\"ds-route\"><li class=\"done\"><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></i>ส่งแล้ว<small>23 ธ.ค.</small></li><li class=\"now\"><b></b><i></i>กรรมการดู<small>ตอนนี้</small></li><li class=\"todo\"><b></b><i></i>อนุมัติ</li></ol>",
+      "css": ".ds-route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; max-width: 340px; font-family: Anuphan, system-ui, sans-serif; } .ds-route li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 13.5px; font-weight: 600; line-height: 1.25; color: var(--color-ink, #1c1d21); } .ds-route li.todo { color: var(--color-ink-3, #6b6e76); } .ds-route b { position: absolute; top: 11px; right: 50%; width: 100%; height: 4px; border-radius: 9999px; background: var(--color-go, #0f7040); } .ds-route li.todo b { background: var(--color-rule, #dcdbd6); } .ds-route i { position: relative; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9999px; background: #fff; } .ds-route li.done i { background: var(--color-go, #0f7040); color: #fff; } .ds-route i svg { width: 15px; height: 15px; } .ds-route li.now i { box-shadow: inset 0 0 0 4px var(--color-brand, #c0361a); } .ds-route li.todo i { box-shadow: inset 0 0 0 3px var(--color-rule, #dcdbd6); } .ds-route small { font-size: 12.5px; font-weight: 500; color: var(--color-ink-3, #6b6e76); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Next Plate",
+      "kind": "custom",
+      "refersTo": "next-plate",
+      "description": "One reversed ink sign per screen: the next thing as the title and a round brick arrow as the only call to action.",
+      "html": "<section class=\"ds-plate\"><p class=\"ds-plate-title\">รออนุมัติ 3 เรื่อง</p><button class=\"ds-plate-go\" aria-label=\"ไปที่รายการรออนุมัติ\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button></section>",
+      "css": ".ds-plate { display: flex; align-items: center; gap: 16px; max-width: 520px; padding: 20px; border-radius: 24px; background: var(--color-ink, #1c1d21); color: #fff; font-family: Anuphan, system-ui, sans-serif; } .ds-plate-title { flex: 1; margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; } .ds-plate-go { display: grid; place-items: center; width: 60px; height: 60px; flex-shrink: 0; border: 0; border-radius: 9999px; background: var(--color-brand, #c0361a); color: #fff; cursor: pointer; transition: background-color 150ms, transform 150ms; } .ds-plate-go svg { width: 28px; height: 28px; } .ds-plate-go:hover { background: var(--color-brand-hover, #a52d14); } .ds-plate-go:active { transform: scale(0.95); } .ds-plate-go:focus-visible { outline: 2.5px solid var(--color-brand, #c0361a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Desktop Rail",
+      "kind": "nav",
+      "refersTo": "nav-rail-item",
+      "description": "264px white rail of pictogram, label and count rows; the current row sits on brick wash.",
+      "html": "<nav class=\"ds-rail\"><a class=\"on\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z\"/></svg>ภาพรวม</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"><path d=\"M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11\"/></svg>งาน<span class=\"ds-count\">2</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/></svg>กิจกรรม</a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 4px; width: 240px; padding: 12px; background: var(--color-paper, #fff); font-family: Anuphan, system-ui, sans-serif; } .ds-rail a { display: flex; align-items: center; gap: 14px; height: 50px; padding: 0 14px; border-radius: 14px; font-size: 16px; font-weight: 600; color: var(--color-ink-2, #464950); text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-rail a svg { width: 22px; height: 22px; flex-shrink: 0; } .ds-rail a:hover { background: var(--color-ground, #f2f1ee); color: var(--color-ink, #1c1d21); } .ds-rail a.on { background: var(--color-brand-soft, #f9e8e1); color: var(--color-ink, #1c1d21); } .ds-rail a.on svg { color: var(--color-brand, #c0361a); } .ds-rail a:focus-visible { outline: 2.5px solid var(--color-brand, #c0361a); outline-offset: 2px; } .ds-count { display: inline-grid; place-items: center; height: 24px; min-width: 24px; margin-left: auto; padding: 0 6px; border-radius: 9999px; background: var(--color-brand, #c0361a); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Mobile Bottom Bar",
+      "kind": "nav",
+      "refersTo": "nav-tab-active",
+      "description": "Five thumb-reach tabs; the active icon sits in an ink pill; red count badges ringed in white.",
+      "html": "<nav class=\"ds-bar\"><a class=\"on\" href=\"#\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z\"/></svg></span>ภาพรวม</a><a href=\"#\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"><path d=\"M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11\"/></svg><em>2</em></span>งาน</a><a href=\"#\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg></span>เมนู</a></nav>",
+      "css": ".ds-bar { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 300px; padding: 8px 6px; background: rgb(255 255 255 / 0.95); border-top: 1.5px solid var(--color-rule-soft, #ebeae6); font-family: Anuphan, system-ui, sans-serif; } .ds-bar a { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--color-ink-3, #6b6e76); text-decoration: none; } .ds-bar a span { position: relative; display: grid; place-items: center; width: 56px; height: 36px; border-radius: 9999px; transition: background-color 150ms; } .ds-bar a svg { width: 22px; height: 22px; } .ds-bar a.on { color: var(--color-ink, #1c1d21); } .ds-bar a.on span { background: var(--color-ink, #1c1d21); color: #fff; } .ds-bar a:focus-visible { outline: 2.5px solid var(--color-brand, #c0361a); outline-offset: 2px; } .ds-bar em { position: absolute; top: -4px; right: 4px; display: grid; place-items: center; height: 20px; min-width: 20px; padding: 0 4px; border-radius: 9999px; background: var(--color-brand, #c0361a); color: #fff; font-size: 12.5px; font-style: normal; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2.5px #fff; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Departures Board Row",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Event row: date small, time large and tabular, then title and place, attendance on the right.",
+      "html": "<div class=\"ds-dep\"><div class=\"ds-dep-when\"><div>เสาร์ 26 ธ.ค.</div><strong>13:00</strong></div><div class=\"ds-dep-what\"><div>เวิร์กชอป Figma สำหรับทำ MVP</div><p>ห้อง EN18-301</p></div><span class=\"ds-dep-state\">87/120</span></div>",
+      "css": ".ds-dep { display: flex; align-items: center; gap: 16px; max-width: 380px; padding: 16px 20px; background: var(--color-paper, #fff); border-radius: 20px; font-family: Anuphan, system-ui, sans-serif; color: var(--color-ink, #1c1d21); } .ds-dep-when { width: 76px; flex-shrink: 0; } .ds-dep-when div { font-size: 14px; line-height: 1.25; color: var(--color-ink-3, #6b6e76); } .ds-dep-when strong { display: block; font-size: 25px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums lining-nums; } .ds-dep-what { flex: 1; min-width: 0; } .ds-dep-what div { font-size: 17px; font-weight: 600; line-height: 1.375; } .ds-dep-what p { margin: 2px 0 0; font-size: 14.5px; color: var(--color-ink-3, #6b6e76); } .ds-dep-state { flex-shrink: 0; font-size: 15px; font-weight: 500; color: var(--color-ink-2, #464950); font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Campus Wayfinding",
+    "overview": "Every screen is a sign system. One reversed ink plate says where you are going next. Everything else is a calm white panel on a warm light ground, set large enough to read at arm's length on a phone at an event door. The club's brick red is a pointer, not a decoration. It appears on the thing to press, the number of things waiting, and the thing that has gone wrong (overdue, over budget). The eye can find the next step on any screen by looking for the red.\n\nThe system is deliberately quiet. It has one typeface, one accent, one success colour, a small set of neutrals, flat panels with a hairline of shadow, and pictograms drawn as ink tiles with white symbols, like the signage they are named after. Density is generous: 16px body, 44px minimum touch targets, and 20px panel padding. Requests are never a bare status word. They are a route with stops (sent, committee review, decided), so people can see where something is instead of guessing.\n\nThe world replaced an earlier paper-slip theme that the user rejected for being busy, small, and multicoloured. That rejection holds. There are no per-module colours, stamps, paper textures, or perforations.",
+    "keyCharacteristics": [
+      "Warm light ground (#f2f1ee) with white 20px sign panels.",
+      "One reversed ink plate per screen for the next thing to do.",
+      "Brick red only for actions, attention, waiting counts, overdue, and over budget.",
+      "Green only for done, approved, and attended.",
+      "Anuphan throughout, 16px body, tabular figures for every number.",
+      "Ink pictogram tiles instead of module colours.",
+      "Route lines instead of status words for anything that moves through approval."
+    ],
+    "rules": [
+      { "name": "The Red Means Act Rule", "body": "Brick red marks only what the user should press or look at: actions, attention, waiting counts, overdue, and over budget. If removing the red would not hide a call to action or a problem, the red should not be there.", "section": "colors" },
+      { "name": "The Neutral No Rule", "body": "Pending is a neutral grey pill with a clock. Rejected is a neutral grey pill with an X, and a rejected route stop is an ink-3 disc with a white X. A \"no\" is an outcome, not an alarm, so it is never red.", "section": "colors" },
+      { "name": "The Ink Money Rule", "body": "Amounts are always ink with tabular figures. Direction is shown by sign (+ or −), never by colour. The only coloured amounts are a negative balance and an over-budget figure, which use brick ink because they need attention.", "section": "colors" },
+      { "name": "The One Face Rule", "body": "Anuphan is the only typeface. Do not add a display face, a mono, or a serif.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every number is set with tabular, lining figures (`.num` or `.docno`), so columns of money and times line up.", "section": "typography" },
+      { "name": "The Flat Sign Rule", "body": "Panels never carry a drop shadow heavier than the panel hairline at rest. Lift is a response to hover, not a resting style.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep brick red (#c0361a) to actions, attention, waiting counts, overdue, and over budget. Use one red button per decision.",
+      "**Do** pair every approve with an outline secondary reject in a 2-column row.",
+      "**Do** show requests as a route line with stops, not as a status word alone.",
+      "**Do** set every number with tabular figures, and show money in ink with a + or − sign.",
+      "**Do** keep every touch target at least 44px. Small buttons are 44px, inputs are 50px, and rail rows are 50px.",
+      "**Do** mark modules with ink pictogram tiles (44px, 13px radius, white 22px icon).",
+      "**Do** use 20px for panels, 14px for controls, and 24px for sheets and the next plate."
+    ],
+    "donts": [
+      "**Don't** colour modules, sections, or categories. Distinction comes from pictograms and labels.",
+      "**Don't** use red for rejected, pending, or income. \"No\" is neutral grey with an X.",
+      "**Don't** use green for anything that is not done, approved, received, returned, or attended.",
+      "**Don't** add stamps, paper textures, perforations, carbon-copy tints, or a second typeface.",
+      "**Don't** put a small label line above a heading or plate title. The title states the thing, and dates or due times belong in the title or meta line.",
+      "**Don't** put a count badge on the overview, events, or announcements.",
+      "**Don't** set readable content below 14px. The 12.5px to 13.5px sizes are for badges, route sub-labels, and meta only."
+    ]
+  }
+}

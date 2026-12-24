@@ -1,33 +1,365 @@
 @import "tailwindcss";
 
+/*
+ * Wayfinding: white sign panels on a light warm ground, near-black ink, and the club's
+ * brick red reserved for the one thing to do next (actions, attention, counts).
+ */
+@theme {
+  --font-sans: 'Anuphan', system-ui, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ground: #f2f1ee;
+  --color-ground-2: #e9e8e4;
+  --color-ink: #1c1d21;
+  --color-ink-2: #464950;
+  --color-ink-3: #6b6e76;
+  --color-rule: #dcdbd6;
+  --color-rule-soft: #ebeae6;
+
+  /* Brand red from the club logo: the action and attention colour. */
+  --color-brand: #c0361a;
+  --color-brand-hover: #a52d14;
+  --color-brand-ink: #9a2a12;
+  --color-brand-soft: #f9e8e1;
+  /* Brand red lifted for counts set on the ink plate (8:1 on ink). */
+  --color-brand-on-ink: #ff9b80;
+
+  /* Done / confirmed. */
+  --color-go: #0f7040;
+  --color-go-soft: #e3f3ea;
+
+  --radius-panel: 20px;
+  --radius-control: 14px;
+
+  --shadow-panel: 0 1px 2px rgb(28 29 33 / 0.04);
+  --shadow-lift: 0 1px 2px rgb(28 29 33 / 0.05), 0 12px 28px -14px rgb(28 29 33 / 0.28);
+  --shadow-sheet: 0 -12px 48px -16px rgb(28 29 33 / 0.35);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @layer base {
-  :root {
-    --font-display: 'Prompt', 'IBM Plex Sans Thai', system-ui, sans-serif;
-    --font-sans: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    --kku-red: #B91C26;
-    --kku-red-bright: #D62839;
-    --kku-red-deep: #8F131B;
-    --kku-ink: #1A1617;
-    --kku-muted: #625A5C;
-    --kku-surface: #FAF7F7;
-    --kku-border: #EBE4E4;
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    /* App feel on touch screens: no grey tap flash (controls draw their own pressed state),
+       no double-tap zoom delay, and no browser pull-to-reload or bounce (the app has its own). */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overscroll-behavior-y: none;
   }
 
   body {
     font-family: var(--font-sans);
-    color: var(--kku-ink);
-    background-color: #FFFFFF;
+    color: var(--color-ink);
+    background: var(--color-ground);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display);
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
   }
 
-  .font-mono-num {
-    font-family: var(--font-mono);
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-brand);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-rule);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Tabular figures for every number: money, counts, times, document numbers. */
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
+  }
+
+  /* Running document number (EX-2569/0041): small, tabular, quiet. */
+  .docno {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--color-ink-3);
     font-variant-numeric: tabular-nums;
   }
+
+  /* A sign panel: white, rounded, flat. */
+  .card {
+    background: var(--color-paper);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-panel);
+    position: relative;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink-2);
+  }
+
+  /* A value someone entered, shown read-only. */
+  .value {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .input {
+    width: 100%;
+    min-height: 50px;
+    background: var(--color-paper);
+    border: 0;
+    box-shadow: inset 0 0 0 1.5px var(--color-rule);
+    border-radius: var(--radius-control);
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--color-ink);
+    transition: box-shadow 140ms ease;
+  }
+  .input::placeholder {
+    color: var(--color-ink-3);
+  }
+  .input:hover {
+    box-shadow: inset 0 0 0 1.5px #c3c2bc;
+  }
+  .input:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--color-ink);
+  }
+  .input:disabled {
+    background: var(--color-ground);
+    color: var(--color-ink-3);
+    cursor: not-allowed;
+  }
+  .input[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 2px var(--color-brand);
+  }
+  textarea.input {
+    resize: vertical;
+    min-height: 112px;
+    line-height: 1.6;
+  }
+  select.input {
+    appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231c1d21' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+  }
+
+  /* Rows inside a panel, separated by a rule. */
+  .list-row {
+    border-bottom: 1.5px solid var(--color-rule-soft);
+  }
+  .list-row:last-child {
+    border-bottom: 0;
+  }
+
+  /* Navigation chrome behaves like an app's, not a document's: no text selection or callouts. */
+  .app-chrome {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Pressed state for whole-card links on touch screens (hover lift does not exist there). */
+  @media (hover: none) {
+    a.card,
+    button.card {
+      transition: transform 140ms var(--ease-out-expo), background-color 140ms;
+    }
+    a.card:active,
+    button.card:active {
+      transform: scale(0.985);
+      background-color: var(--color-ground);
+    }
+  }
+
+  /* Pending (not yet spent) part of a budget bar. */
+  .hatch {
+    background-image: repeating-linear-gradient(-45deg, currentColor 0, currentColor 3px, transparent 3px, transparent 7px);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Pull-to-refresh indicator (unlayered so it beats the utility colour): brand red once a release
+   will refresh, spinning while it does. */
+.ptr-dot[data-armed='true'],
+.ptr-dot[data-spinning='true'] {
+  color: var(--color-brand);
+}
+.ptr-dot[data-spinning='true'] .ptr-icon {
+  animation: ptr-spin 700ms linear infinite;
+}
+@keyframes ptr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.animate-fade {
+  animation: fade-in 220ms ease-out both;
+}
+
+.animate-pop {
+  animation: pop-in 360ms var(--ease-out-expo) both;
+}
+.animate-rise {
+  animation: rise-in 360ms var(--ease-out-expo) both;
+}
+.animate-settle {
+  animation: settle-out 420ms var(--ease-out-expo) 700ms both;
+}
+.animate-sheet {
+  animation: sheet-in 320ms var(--ease-out-expo) both;
+}
+@media (max-width: 767px) {
+  .animate-sheet {
+    animation-name: sheet-up;
+  }
+}
+
+/* Notifications: banners drop in from the top, the icon rings, the countdown drains. */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bell-ring {
+  0%, 100% { transform: rotate(0); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-12deg); }
+  30% { transform: rotate(10deg); }
+  40% { transform: rotate(-8deg); }
+  50% { transform: rotate(5deg); }
+  60% { transform: rotate(0); }
+}
+@keyframes countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@keyframes badge-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(192 54 26 / 0.55); }
+  100% { box-shadow: 0 0 0 10px rgb(192 54 26 / 0); }
+}
+.animate-drop {
+  animation: drop-in 420ms var(--ease-out-expo) both;
+}
+.animate-bell {
+  animation: bell-ring 1100ms ease-in-out 120ms 2 both;
+  transform-origin: 50% 8%;
+}
+.animate-countdown {
+  animation-name: countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+.animate-badge {
+  animation: badge-pulse 1400ms ease-out 3;
+}
+
+/* Seasonal string of lights (src/p1/seasonal): a slow, uneven twinkle. */
+@keyframes festive-twinkle {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.42; }
+  60% { opacity: 0.9; }
+}
+.festive-bulb {
+  animation: festive-twinkle 3.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

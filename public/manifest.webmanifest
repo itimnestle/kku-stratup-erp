@@ -1,0 +1,59 @@
+{
+  "id": "/",
+  "name": "KKU STARTUP — ระบบบริหารชมรม",
+  "short_name": "KKU STARTUP",
+  "description": "ระบบบริหารงานภายในชมรม KKU STARTUP มหาวิทยาลัยขอนแก่น: ทะเบียนคณะทำงาน โครงสร้างองค์กร สมุดรายชื่อ และการแจ้งเตือน",
+  "lang": "th",
+  "dir": "ltr",
+  "start_url": "/home?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F2F1EE",
+  "theme_color": "#C0361A",
+  "categories": ["productivity", "education", "business"],
+  "icons": [
+    { "src": "/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/pwa/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/pwa/badge-96.png", "sizes": "96x96", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "screenshots": [
+    {
+      "src": "/pwa/screen-phone.webp",
+      "sizes": "720x1560",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "แดชบอร์ดบนมือถือ (ข้อมูลตัวอย่าง)"
+    },
+    {
+      "src": "/pwa/screen-desk.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "แดชบอร์ดบนคอมพิวเตอร์ (ข้อมูลตัวอย่าง)"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "การแจ้งเตือน",
+      "short_name": "แจ้งเตือน",
+      "url": "/notifications?source=shortcut",
+      "icons": [{ "src": "/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "สมุดรายชื่อ",
+      "short_name": "รายชื่อ",
+      "url": "/directory?source=shortcut",
+      "icons": [{ "src": "/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "โปรไฟล์ของฉัน",
+      "short_name": "โปรไฟล์",
+      "url": "/my-profile?source=shortcut",
+      "icons": [{ "src": "/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

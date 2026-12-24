@@ -6,3 +6,16 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# graphify: share the report and graph, keep caches and scratch files local
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/graph.json
+!graphify-out/graph.html
+
+# Local-only runtime data (embedded PostgreSQL, uploaded photos, logs)
+.local/
+test-results/
+playwright-report/
+
+.vercel

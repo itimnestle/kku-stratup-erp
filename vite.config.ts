@@ -19,12 +19,24 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+        },
+      },
+      // Stamps the service worker with a per-build version so every deploy gets fresh caches.
+      {
+        name: 'stamp-service-worker',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) return;
+          const sw = path.resolve(import.meta.dirname, 'dist/sw.js');
+          if (!fs.existsSync(sw)) return;
+          const version = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+          fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replaceAll('__SW_VERSION__', version));
         },
       },
     ],
@@ -36,7 +48,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

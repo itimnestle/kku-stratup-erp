@@ -1,0 +1,31 @@
+name: CI
+
+# Every PR into test or main must pass type-check, unit + DB integration tests and build before it can merge.
+# Integration tests run on a throw-away embedded PostgreSQL inside the runner — no secrets, no real database.
+on:
+  pull_request:
+    branches: [test, main]
+  push:
+    branches: [test, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: lint-and-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - name: Type-check
+        run: npm run lint
+      - name: Unit + DB integration tests (embedded PostgreSQL, synthetic data)
+        run: npm test
+      - name: Build
+        run: npm run build

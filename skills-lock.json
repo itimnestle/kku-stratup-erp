@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ui-journey-review": {
+      "commit": "15649349d4b14f77968037a5a8e5250ce8fd3dbe",
+      "computedHash": "86fbf5f0a50705ce4b51cb65cf8746ae541d4358f604c6e0332d862bcfdc2493",
+      "skillPath": "skills/ui-journey-review/SKILL.md",
+      "source": "OffloopHQ/ui-journey-review",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

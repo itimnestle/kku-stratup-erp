@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KKU Startup — ตัวอย่างหน้าตา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --ground: #eff0ec;
+    --panel: #ffffff;
+    --ink: #15171c;
+    --ink-2: #464b55;
+    --ink-3: #6c717d;
+    --rule: #e2e3de;
+    --signal: #ff5a1f;
+    --signal-soft: #ffe7dc;
+    --go: #148a4f;
+    --go-soft: #e2f4ea;
+    --stop: #d23a2f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body { font-family: 'Anuphan', system-ui, sans-serif; background: var(--ground); color: var(--ink); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .num { font-variant-numeric: tabular-nums; }
+  svg.lucide { width: 22px; height: 22px; stroke-width: 2.25; }
+  .muted { color: var(--ink-3); }
+  .panel { background: var(--panel); border-radius: 20px; }
+  h2 { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .count { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--signal); color: var(--ink); font-size: 14px; font-weight: 700; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 12px; }
+  .link { font-size: 15px; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+  .link svg { width: 18px; height: 18px; }
+
+  /* Pictogram tile: the one module mark — ink square, white symbol. */
+  .picto { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--ink); color: #fff; }
+  .picto svg { width: 22px; height: 22px; }
+
+  /* The "next for you" sign: the single reversed plate on the screen. */
+  .next { background: var(--ink); color: #fff; border-radius: 24px; padding: 22px 22px 20px; display: block; text-decoration: none; }
+  .next .eyebrowless { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .next .where { font-size: 15px; font-weight: 600; color: var(--signal); }
+  .next .big { font-size: 30px; line-height: 1.2; font-weight: 700; margin-top: 4px; }
+  .next .go { flex: none; width: 56px; height: 56px; border-radius: 999px; background: var(--signal); color: var(--ink); display: grid; place-items: center; }
+  .next .go svg { width: 28px; height: 28px; stroke-width: 2.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1.5px solid rgb(255 255 255 / 0.28); }
+  .chip b { color: var(--signal); margin-left: 4px; }
+
+  /* Quick actions on equal cells. */
+  .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .quick a { background: var(--panel); border-radius: 18px; padding: 16px 6px 13px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; text-align: center; line-height: 1.25; }
+  .quick a svg { width: 28px; height: 28px; }
+
+  /* Approval cards. */
+  .ask { padding: 18px; }
+  .ask-top { display: flex; gap: 14px; align-items: flex-start; }
+  .ask-body { flex: 1; min-width: 0; }
+  .ask-title { font-size: 17px; font-weight: 600; line-height: 1.35; }
+  .ask-sub { font-size: 14.5px; color: var(--ink-3); margin-top: 2px; }
+  .ask-amt { text-align: right; font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .ask-amt small { display: block; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .btn { height: 50px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 16px; font-weight: 700; border: 0; cursor: pointer; }
+  .btn svg { width: 20px; height: 20px; stroke-width: 2.5; }
+  .btn-go { background: var(--signal); color: var(--ink); }
+  .btn-line { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+  .btn-dark { background: var(--ink); color: #fff; }
+
+  /* Departures board for events. */
+  .board { padding: 6px 18px; }
+  .dep { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1.5px solid var(--rule); }
+  .dep:last-child { border-bottom: 0; }
+  .dep-time { line-height: 1.1; }
+  .dep-time .d { font-size: 13.5px; color: var(--ink-3); font-weight: 600; }
+  .dep-time .t { font-size: 22px; font-weight: 700; }
+  .dep-title { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .dep-place { font-size: 14px; color: var(--ink-3); display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+  .dep-place svg { width: 15px; height: 15px; }
+  .ok { font-size: 13.5px; font-weight: 700; color: var(--go); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .ok svg { width: 17px; height: 17px; stroke-width: 2.75; }
+  .seat { font-size: 13.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+
+  /* Route line: a request's stops, all at one scale. */
+  .route { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; }
+  .stop { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+  .stop::before { content: ''; position: absolute; top: 11px; left: -50%; width: 100%; height: 4px; background: var(--rule); z-index: 0; }
+  .stop:first-child::before { display: none; }
+  .stop.done::before, .stop.now::before { background: var(--go); }
+  .dot { position: relative; z-index: 1; width: 26px; height: 26px; border-radius: 999px; background: var(--panel); box-shadow: inset 0 0 0 3px var(--rule); display: grid; place-items: center; }
+  .stop.done .dot { background: var(--go); box-shadow: none; color: #fff; }
+  .stop.done .dot svg { width: 15px; height: 15px; stroke-width: 3.25; }
+  .stop.now .dot { box-shadow: inset 0 0 0 4px var(--signal); background: var(--panel); }
+  .stop.now { color: var(--ink); }
+  .stop.done { color: var(--ink-2); }
+  .stop .who { display: block; font-weight: 500; font-size: 12px; color: var(--ink-3); }
+
+  /* Task rows. */
+  .task { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border-bottom: 1.5px solid var(--rule); }
+  .task:last-child { border-bottom: 0; }
+  .tick { flex: none; width: 26px; height: 26px; border-radius: 999px; box-shadow: inset 0 0 0 2.5px #c4c6c0; }
+  .task-title { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .task-sub { font-size: 14px; color: var(--ink-3); }
+  .due { margin-left: auto; flex: none; font-size: 13.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--signal-soft); color: #a33a0c; }
+  .due.calm { background: #eceeea; color: var(--ink-2); }
+
+  /* Ledger. */
+  .money { padding: 20px; }
+  .money .label { font-size: 14.5px; font-weight: 600; color: var(--ink-3); }
+  .money .bal { font-size: 36px; font-weight: 700; line-height: 1.15; margin-top: 2px; }
+  .money .bal small { font-size: 16px; font-weight: 600; color: var(--ink-3); margin-left: 6px; }
+  .budget { margin-top: 16px; }
+  .budget-row { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 600; }
+  .budget-row span:last-child { color: var(--ink-3); font-weight: 500; }
+  .budget-row .over { color: var(--stop) !important; font-weight: 700 !important; }
+  .bar { height: 10px; border-radius: 999px; background: #e9eae6; margin-top: 7px; overflow: hidden; display: flex; }
+  .bar i { display: block; height: 100%; background: var(--ink); }
+  .bar i.pend { background: repeating-linear-gradient(-45deg, #9ea2ab 0 4px, #e9eae6 4px 7px); }
+  .bar i.overflow { background: var(--stop); }
+
+  /* ── Phone ── */
+  .phone { width: 390px; margin: 0 auto; padding: 0 16px; }
+  .phone header { display: flex; align-items: center; justify-content: space-between; padding: 18px 2px 6px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .mark { width: 38px; height: 38px; border-radius: 12px; background: var(--signal); color: var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; }
+  .avatar { width: 40px; height: 40px; border-radius: 999px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+  .hello { padding: 14px 4px 18px; }
+  .hello h1 { font-size: 28px; line-height: 1.2; font-weight: 700; }
+  .hello p { color: var(--ink-3); font-size: 15.5px; margin-top: 4px; }
+  .stack > * + * { margin-top: 28px; }
+  .list > * + * { margin-top: 10px; }
+  .tabbar { position: sticky; bottom: 0; margin: 28px -16px 0; background: rgb(255 255 255 / 0.96); border-top: 1.5px solid var(--rule); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 10px; backdrop-filter: blur(8px); }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+  .tab .ic { position: relative; width: 56px; height: 34px; border-radius: 999px; display: grid; place-items: center; }
+  .tab.on { color: var(--ink); }
+  .tab.on .ic { background: var(--ink); color: #fff; }
+  .tab .badge { position: absolute; top: -4px; right: 4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--signal); color: var(--ink); font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2.5px #fff; }
+
+  /* ── Desktop ── */
+  .desk { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; }
+  .side { background: var(--panel); border-right: 1.5px solid var(--rule); padding: 22px 16px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
+  .side .brand { padding: 0 8px 22px; }
+  .nav a { display: flex; align-items: center; gap: 14px; height: 50px; padding: 0 12px; border-radius: 14px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 16px; }
+  .nav a svg { width: 22px; height: 22px; }
+  .nav a .count { margin-left: auto; }
+  .nav a.on { background: var(--signal-soft); color: var(--ink); }
+  .nav .gap { height: 14px; }
+  .me { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px 8px 0; border-top: 1.5px solid var(--rule); }
+  .me b { display: block; font-size: 15px; } .me span { font-size: 13.5px; color: var(--ink-3); }
+  .main { padding: 36px 44px 56px; max-width: 1240px; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+  .top h1 { font-size: 34px; line-height: 1.15; font-weight: 700; }
+  .top p { color: var(--ink-3); margin-top: 4px; font-size: 16px; }
+  .top .acts { display: flex; gap: 10px; }
+  .top .btn { padding: 0 20px; height: 48px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 28px; align-items: start; }
+  .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .next.wide .big { font-size: 34px; }
+  .caption { text-align: center; font-size: 13px; color: var(--ink-3); padding: 18px 0 26px; }
+</style>
+</head>
+<body>
+<div id="phone" class="phone" hidden>
+  <header>
+    <div class="brand"><span class="mark">KS</span>KKU Startup</div>
+    <span class="avatar">พศ</span>
+  </header>
+  <div class="hello">
+    <h1>สวัสดี พิมพ์ชนก</h1>
+    <p>วันพฤหัสบดีที่ 24 ธันวาคม</p>
+  </div>
+
+  <div class="stack">
+    <a class="next" href="#">
+      <div class="eyebrowless">
+        <div>
+          <div class="where">ถัดไปของคุณ</div>
+          <div class="big">รออนุมัติ 4 เรื่อง</div>
+        </div>
+        <span class="go"><i data-lucide="arrow-right"></i></span>
+      </div>
+      <div class="chips"><span class="chip">ใบเบิก<b>1</b></span><span class="chip">ใบสมัคร<b>1</b></span><span class="chip">ยืมของ<b>2</b></span></div>
+    </a>
+
+    <nav class="quick" aria-label="ทางลัด">
+      <a href="#"><i data-lucide="receipt-text"></i>เขียน<br />ใบเบิก</a>
+      <a href="#"><i data-lucide="package"></i>ขอ<br />ยืมของ</a>
+      <a href="#"><i data-lucide="list-plus"></i>เพิ่ม<br />งาน</a>
+      <a href="#"><i data-lucide="scan-line"></i>เช็ค<br />ชื่อ</a>
+    </nav>
+
+    <section>
+      <div class="sec-head"><h2>รออนุมัติ <span class="count num">4</span></h2><a class="link" href="#">ทั้งหมด<i data-lucide="chevron-right"></i></a></div>
+      <div class="list">
+        <article class="panel ask">
+          <div class="ask-top">
+            <span class="picto"><i data-lucide="receipt-text"></i></span>
+            <div class="ask-body"><div class="ask-title">ค่าอาหารว่าง Startup Weekend</div><div class="ask-sub">ใบเบิก · ธนกร วงศ์ใหญ่ · เมื่อวาน</div></div>
+            <div class="ask-amt num">6,400<small>บาท</small></div>
+          </div>
+          <div class="btns"><button class="btn btn-go"><i data-lucide="check"></i>อนุมัติ</button><button class="btn btn-line">ไม่อนุมัติ</button></div>
+        </article>
+        <article class="panel ask">
+          <div class="ask-top">
+            <span class="picto"><i data-lucide="user-plus"></i></span>
+            <div class="ask-body"><div class="ask-title">ศุภวิชญ์ บุญมา</div><div class="ask-sub">ใบสมัครสมาชิก · วิทยาการคอมพิวเตอร์ ปี 2</div></div>
+          </div>
+          <div class="btns"><button class="btn btn-go"><i data-lucide="check"></i>รับเข้าชมรม</button><button class="btn btn-line">ไม่ผ่าน</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>กิจกรรมถัดไป</h2><a class="link" href="#">ทั้งหมด<i data-lucide="chevron-right"></i></a></div>
+      <div class="panel board">
+        <div class="dep"><div class="dep-time num"><div class="d">ส. 26 ธ.ค.</div><div class="t">13:00</div></div><div><div class="dep-title">เวิร์กชอป Figma สำหรับทำ MVP</div><div class="dep-place"><i data-lucide="map-pin"></i>ห้อง EN18-301</div></div><span class="ok"><i data-lucide="check"></i>ลงแล้ว</span></div>
+        <div class="dep"><div class="dep-time num"><div class="d">ส. 2 ม.ค.</div><div class="t">09:00</div></div><div><div class="dep-title">Startup Weekend KKU #4</div><div class="dep-place"><i data-lucide="map-pin"></i>Co-working อาคารพิมพ์</div></div><span class="seat num">87/120</span></div>
+        <div class="dep"><div class="dep-time num"><div class="d">พฤ. 7 ม.ค.</div><div class="t">18:00</div></div><div><div class="dep-title">มีตติ้งประจำเดือนมกราคม</div><div class="dep-place"><i data-lucide="map-pin"></i>ห้องชมรม</div></div><span class="ok"><i data-lucide="check"></i>ลงแล้ว</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>คำขอของฉัน</h2></div>
+      <article class="panel ask">
+        <div class="ask-top">
+          <span class="picto"><i data-lucide="receipt-text"></i></span>
+          <div class="ask-body"><div class="ask-title">ค่าพิมพ์โปสเตอร์เวิร์กชอป</div><div class="ask-sub num">EX-2569/0040</div></div>
+          <div class="ask-amt num">2,300<small>บาท</small></div>
+        </div>
+        <div class="route">
+          <div class="stop done"><span class="dot"><i data-lucide="check"></i></span>ส่งแล้ว<span class="who">22 ธ.ค.</span></div>
+          <div class="stop now"><span class="dot"></span>กรรมการดู<span class="who">ตอนนี้</span></div>
+          <div class="stop"><span class="dot"></span>อนุมัติ</div>
+          <div class="stop"><span class="dot"></span>รับเงิน</div>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>งานของฉัน <span class="count num">2</span></h2></div>
+      <div class="panel">
+        <div class="task"><span class="tick"></span><div><div class="task-title">สรุปรายชื่อทีม Startup Weekend</div><div class="task-sub">ฝ่ายประสานงานชมรม</div></div><span class="due">พรุ่งนี้</span></div>
+        <div class="task"><span class="tick"></span><div><div class="task-title">ทำสไลด์แนะนำชมรม</div><div class="task-sub">ฝ่ายการตลาด</div></div><span class="due calm num">28 ธ.ค.</span></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabbar" aria-label="เมนูหลัก">
+    <div class="tab on"><span class="ic"><i data-lucide="house"></i><span class="badge num">4</span></span>ภาพรวม</div>
+    <div class="tab"><span class="ic"><i data-lucide="list-checks"></i><span class="badge num">2</span></span>งาน</div>
+    <div class="tab"><span class="ic"><i data-lucide="calendar-days"></i></span>กิจกรรม</div>
+    <div class="tab"><span class="ic"><i data-lucide="package"></i><span class="badge num">2</span></span>ครุภัณฑ์</div>
+    <div class="tab"><span class="ic"><i data-lucide="layout-grid"></i></span>เมนู</div>
+  </nav>
+</div>
+
+<div id="desk" class="desk" hidden>
+  <aside class="side">
+    <div class="brand"><span class="mark">KS</span>KKU Startup</div>
+    <nav class="nav">
+      <a class="on" href="#"><i data-lucide="house"></i>ภาพรวม<span class="count num">4</span></a>
+      <a href="#"><i data-lucide="list-checks"></i>งาน<span class="count num">2</span></a>
+      <a href="#"><i data-lucide="calendar-days"></i>กิจกรรม</a>
+      <a href="#"><i data-lucide="megaphone"></i>ประกาศ</a>
+      <div class="gap"></div>
+      <a href="#"><i data-lucide="wallet"></i>การเงิน<span class="count num">1</span></a>
+      <a href="#"><i data-lucide="package"></i>ครุภัณฑ์<span class="count num">2</span></a>
+      <a href="#"><i data-lucide="folder"></i>เอกสาร</a>
+      <div class="gap"></div>
+      <a href="#"><i data-lucide="users"></i>สมาชิก<span class="count num">1</span></a>
+      <a href="#"><i data-lucide="rocket"></i>ทีมสตาร์ทอัพ</a>
+    </nav>
+    <div class="me"><span class="avatar">พศ</span><div><b>พิมพ์ชนก ศรีสุข</b><span>ประธานชมรม</span></div></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><h1>สวัสดี พิมพ์ชนก</h1><p>วันพฤหัสบดีที่ 24 ธันวาคม 2569</p></div>
+      <div class="acts"><button class="btn btn-line"><i data-lucide="list-plus"></i>เพิ่มงาน</button><button class="btn btn-line"><i data-lucide="package"></i>ขอยืมของ</button><button class="btn btn-go"><i data-lucide="receipt-text"></i>เขียนใบเบิก</button></div>
+    </div>
+    <div class="cols">
+      <div class="stack">
+        <a class="next wide" href="#">
+          <div class="eyebrowless">
+            <div><div class="where">ถัดไปของคุณ</div><div class="big">รออนุมัติ 4 เรื่อง</div></div>
+            <span class="go"><i data-lucide="arrow-right"></i></span>
+          </div>
+          <div class="chips"><span class="chip">ใบเบิก<b>1</b></span><span class="chip">ใบสมัคร<b>1</b></span><span class="chip">ยืมของ<b>2</b></span></div>
+        </a>
+        <section>
+          <div class="sec-head"><h2>รออนุมัติ <span class="count num">4</span></h2><a class="link" href="#">ทั้งหมด<i data-lucide="chevron-right"></i></a></div>
+          <div class="asks">
+            <article class="panel ask"><div class="ask-top"><span class="picto"><i data-lucide="receipt-text"></i></span><div class="ask-body"><div class="ask-title">ค่าอาหารว่าง Startup Weekend</div><div class="ask-sub">ใบเบิก · ธนกร วงศ์ใหญ่</div></div><div class="ask-amt num">6,400<small>บาท</small></div></div><div class="btns"><button class="btn btn-go"><i data-lucide="check"></i>อนุมัติ</button><button class="btn btn-line">ไม่อนุมัติ</button></div></article>
+            <article class="panel ask"><div class="ask-top"><span class="picto"><i data-lucide="user-plus"></i></span><div class="ask-body"><div class="ask-title">ศุภวิชญ์ บุญมา</div><div class="ask-sub">ใบสมัคร · วิทยาการคอมพิวเตอร์ ปี 2</div></div></div><div class="btns"><button class="btn btn-go"><i data-lucide="check"></i>รับเข้าชมรม</button><button class="btn btn-line">ไม่ผ่าน</button></div></article>
+            <article class="panel ask"><div class="ask-top"><span class="picto"><i data-lucide="package"></i></span><div class="ask-body"><div class="ask-title">ไมค์ไร้สาย Shure ×2</div><div class="ask-sub">ขอยืม · ณัฐธิดา แก้วมณี · คืน 28 ธ.ค.</div></div></div><div class="btns"><button class="btn btn-go"><i data-lucide="check"></i>อนุมัติให้ยืม</button><button class="btn btn-line">ไม่อนุมัติ</button></div></article>
+            <article class="panel ask"><div class="ask-top"><span class="picto" style="background:var(--stop)"><i data-lucide="clock-alert"></i></span><div class="ask-body"><div class="ask-title">กล้อง Sony ZV-E10</div><div class="ask-sub">เลยกำหนดคืน 2 วัน · กิตติพัฒน์ ชัยมงคล</div></div></div><div class="btns" style="grid-template-columns:1fr"><button class="btn btn-dark"><i data-lucide="message-circle"></i>ทักเตือนผู้ยืม</button></div></article>
+          </div>
+        </section>
+        <section>
+          <div class="sec-head"><h2>คำขอของฉัน</h2></div>
+          <article class="panel ask">
+            <div class="ask-top"><span class="picto"><i data-lucide="receipt-text"></i></span><div class="ask-body"><div class="ask-title">ค่าพิมพ์โปสเตอร์เวิร์กชอป</div><div class="ask-sub num">EX-2569/0040</div></div><div class="ask-amt num">2,300<small>บาท</small></div></div>
+            <div class="route"><div class="stop done"><span class="dot"><i data-lucide="check"></i></span>ส่งแล้ว<span class="who">22 ธ.ค.</span></div><div class="stop now"><span class="dot"></span>กรรมการดู<span class="who">ตอนนี้</span></div><div class="stop"><span class="dot"></span>อนุมัติ</div><div class="stop"><span class="dot"></span>รับเงิน</div></div>
+          </article>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="panel money">
+          <div class="label">ยอดเงินคงเหลือ</div>
+          <div class="bal num">58,340<small>บาท</small></div>
+          <div class="budget"><div class="budget-row"><span>Startup Weekend</span><span class="num">เหลือ 7,400</span></div><div class="bar"><i style="width:69%"></i><i class="pend" style="width:14%"></i></div></div>
+          <div class="budget"><div class="budget-row"><span>เวิร์กชอปรายเดือน</span><span class="num over">เกินงบ 1,150</span></div><div class="bar"><i style="width:88%"></i><i class="overflow" style="width:12%"></i></div></div>
+          <div class="budget"><div class="budget-row"><span>ค่าเดินทาง Pitching</span><span class="num">เหลือ 5,600</span></div><div class="bar"><i style="width:30%"></i></div></div>
+        </section>
+        <section>
+          <div class="sec-head"><h2>กิจกรรมถัดไป</h2><a class="link" href="#">ทั้งหมด<i data-lucide="chevron-right"></i></a></div>
+          <div class="panel board">
+            <div class="dep"><div class="dep-time num"><div class="d">ส. 26 ธ.ค.</div><div class="t">13:00</div></div><div><div class="dep-title">เวิร์กชอป Figma สำหรับทำ MVP</div><div class="dep-place"><i data-lucide="map-pin"></i>ห้อง EN18-301</div></div><span class="ok"><i data-lucide="check"></i>ลงแล้ว</span></div>
+            <div class="dep"><div class="dep-time num"><div class="d">ส. 2 ม.ค.</div><div class="t">09:00</div></div><div><div class="dep-title">Startup Weekend KKU #4</div><div class="dep-place"><i data-lucide="map-pin"></i>Co-working อาคารพิมพ์</div></div><span class="seat num">87/120</span></div>
+            <div class="dep"><div class="dep-time num"><div class="d">พฤ. 7 ม.ค.</div><div class="t">18:00</div></div><div><div class="dep-title">มีตติ้งประจำเดือน</div><div class="dep-place"><i data-lucide="map-pin"></i>ห้องชมรม</div></div><span class="ok"><i data-lucide="check"></i>ลงแล้ว</span></div>
+          </div>
+        </section>
+        <section>
+          <div class="sec-head"><h2>งานของฉัน <span class="count num">2</span></h2></div>
+          <div class="panel">
+            <div class="task"><span class="tick"></span><div><div class="task-title">สรุปรายชื่อทีม Startup Weekend</div><div class="task-sub">ฝ่ายประสานงานชมรม</div></div><span class="due">พรุ่งนี้</span></div>
+            <div class="task"><span class="tick"></span><div><div class="task-title">ทำสไลด์แนะนำชมรม</div><div class="task-sub">ฝ่ายการตลาด</div></div><span class="due calm num">28 ธ.ค.</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+  const view = new URLSearchParams(location.search).get('view') || (innerWidth < 700 ? 'phone' : 'desk');
+  document.getElementById(view).hidden = false;
+  lucide.createIcons();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Keep the knowledge graph to source code and project docs.
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/*.png
+public/
+src/assets/
+graphify-out/
+package-lock.json
+metadata.json
+*.webp.json

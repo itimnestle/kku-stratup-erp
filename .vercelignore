@@ -1,0 +1,18 @@
+# Never upload secrets or local data
+.env
+.env.*
+!.env.example
+.local/
+# Not needed on Vercel
+node_modules/
+dist/
+graphify-out/
+test-results/
+playwright-report/
+tests/
+docs/
+.agents/
+.claude/
+.impeccable/
+.github/
+bun.lock
