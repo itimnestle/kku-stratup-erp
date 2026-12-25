@@ -28,6 +28,8 @@ interface PublicCard {
   hasPhoto?: boolean;
   term?: { nameTh: string; nameEn: string; endsOn: string } | null;
   position?: { nameTh: string; nameEn: string | null; tier: string; departmentTh: string | null } | null;
+  /** 025: seat already decided for the upcoming term (e.g. president-elect). */
+  nextPosition?: { nameTh: string; nameEn: string | null; tier: string; departmentTh: string | null; termTh: string; termEn: string } | null;
   contacts?: { kind: ContactKind; value: string }[];
 }
 
@@ -61,16 +63,13 @@ export function PublicCardPage({ token }: { token: string }) {
   return (
     <main className="min-h-dvh bg-ground px-4 pt-[max(20px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))]">
       <div className="mx-auto flex w-full max-w-[440px] flex-col gap-4">
-        {/* A valid card carries its own masthead; every other state keeps the page header. */}
-        {!(load.kind === 'ok' && load.card.state !== 'VOID') && (
-          <header className="flex items-center gap-2.5 px-1">
-            <img src={BRAND_MARK} alt="" className="size-8" />
-            <p className="text-[15px] leading-tight">
-              <span className="block font-bold tracking-[0.02em]">KKU STARTUP</span>
-              <span className="block text-[13px] text-ink-3">ตรวจสอบบัตรสมาชิก</span>
-            </p>
-          </header>
-        )}
+        <header className="flex items-center gap-2.5 px-1">
+          <img src={BRAND_MARK} alt="" className="size-8" />
+          <p className="text-[15px] leading-tight">
+            <span className="block font-bold tracking-[0.02em]">KKU STARTUP</span>
+            <span className="block text-[13px] text-ink-3">ตรวจสอบบัตรสมาชิก</span>
+          </p>
+        </header>
 
         {load.kind === 'loading' && (
           <div className="grid min-h-[60dvh] place-items-center">
@@ -127,17 +126,27 @@ function VerifiedCard({ token, card: c }: { token: string; card: PublicCard }) {
   const advisor = c.memberType === 'FACULTY_ADVISOR' || c.memberType === 'ALUMNI_ADVISOR';
   const kind: BadgeKind = alumni ? 'alumni' : advisor ? 'advisor' : 'member';
   const name = `${c.honorific ? c.honorific + ' ' : ''}${c.firstNameTh} ${c.lastNameTh}`;
-  const p = c.position;
-  const group = p ? (p.departmentTh ?? (p.tier === 'EXECUTIVE' ? 'คณะกรรมการบริหาร' : p.tier === 'ADVISOR' ? 'คณะที่ปรึกษา' : null)) : null;
-  const titleEn = p?.nameEn && p.nameEn !== p.nameTh ? p.nameEn : null;
+  const groupOf = (x: { departmentTh: string | null; tier: string }) =>
+    x.departmentTh ?? (x.tier === 'EXECUTIVE' ? 'คณะกรรมการบริหาร' : x.tier === 'ADVISOR' ? 'คณะที่ปรึกษา' : null);
+  const np = c.nextPosition;
+  // "President" → "President-Elect"; multi-word titles read better as "Incoming Head of …".
+  const electEn = np?.nameEn ? (np.nameEn.includes(' ') ? `Incoming ${np.nameEn}` : `${np.nameEn}-Elect`) : null;
+  const electTh = np ? `ว่าที่${np.nameTh}` : null;
+  // The box shows the current seat; with none, the seat decided for next term.
+  const p = c.position
+    ? { th: c.position.nameTh, en: c.position.nameEn, group: groupOf(c.position) }
+    : np && !alumni
+      ? { th: electTh!, en: electEn, group: np.termTh }
+      : null;
+  const group = p?.group ?? null;
+  const titleEn = p?.en && p.en !== p.th ? p.en : null;
 
   return (
     <>
       <article
         aria-label={`บัตรสมาชิกของ ${name}`}
-        className="animate-rise relative isolate flex w-full flex-col overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#f9f0ea_0%,#fbf5f1_100%)] shadow-[0_1px_2px_rgb(28_29_33/0.06),0_24px_48px_-24px_rgb(120_40_20/0.35)]"
+        className="animate-rise @container relative isolate flex w-full flex-col overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#fdf7f3_0%,#fdf8f5_100%)] shadow-[0_1px_2px_rgb(28_29_33/0.06),0_24px_48px_-24px_rgb(120_40_20/0.35)]"
       >
-        <CardArches />
 
         <header className="flex items-center justify-center gap-3 px-5 pt-6 min-[380px]:gap-4">
           <span className="flex min-w-0 items-center gap-2">
@@ -152,10 +161,23 @@ function VerifiedCard({ token, card: c }: { token: string; card: PublicCard }) {
         </header>
 
         <div className="relative flex flex-col items-center px-5 pt-5 text-center min-[380px]:px-6">
+          {/* Ribbon cut from the card artwork; sized in card widths (cqw) and hung from the photo's top edge. */}
+          <img
+            src="/brand/card-ribbon-left.webp"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute top-[calc(28px+6.6cqw)] left-0 -z-10 w-[32cqw]"
+          />
+          <img
+            src="/brand/card-ribbon-right.webp"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute top-[calc(28px+10.25cqw)] right-0 -z-10 w-[31.5cqw]"
+          />
           {/* Initials sit underneath so the frame is never blank while a cold photo request loads. */}
-          <div className="relative mt-2 aspect-square w-[min(100%-72px,256px)] rounded-[34px] bg-white p-[6px] shadow-[0_18px_36px_-18px_rgb(120_40_20/0.45)] min-[480px]:mt-0 min-[480px]:w-[228px]">
-            {/* Phones: clipped onto the photo's top edge. Full-width card: beside the photo, as on the printed badge. */}
-            <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,#cf4526,#a52d14)] px-3.5 py-1.5 text-[11.5px] leading-none font-bold tracking-[0.1em] whitespace-nowrap text-white shadow-[0_4px_10px_-4px_rgb(154_42_18/0.6)] min-[480px]:top-4 min-[480px]:left-[calc(100%+12px)] min-[480px]:translate-x-0 min-[480px]:px-3 min-[480px]:py-[7px] min-[480px]:text-[11px]">
+          <div className="relative mt-2 aspect-square w-[min(100%-72px,256px)] rounded-[34px] bg-white p-[6px] shadow-[0_18px_36px_-18px_rgb(120_40_20/0.45)]">
+            {/* Clipped onto the photo's top edge, centred. */}
+            <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,#cf4526,#a52d14)] px-3.5 py-1.5 text-[11.5px] leading-none font-bold tracking-[0.1em] whitespace-nowrap text-white shadow-[0_4px_10px_-4px_rgb(154_42_18/0.6)]">
               {KIND_TAG[kind]}
             </span>
             <span
@@ -178,23 +200,35 @@ function VerifiedCard({ token, card: c }: { token: string; card: PublicCard }) {
             )}
           </div>
 
-          <h1 className="mt-5 text-[27px] leading-tight font-bold break-words text-ink min-[380px]:text-[30px]">{name}</h1>
+          <h1 className="mt-5 text-[clamp(28px,8.6vw,35px)] leading-tight font-bold break-words text-ink">{name}</h1>
           {c.nickname && (
-            <p className="mt-1 text-[16px] text-ink-2">
-              ชื่อเล่น <span className="ml-1 text-[21px] font-bold text-brand">{c.nickname}</span>
+            <p className="mt-1.5 text-[18px] text-ink-2">
+              ชื่อเล่น <span className="ml-1 text-[25px] font-bold text-brand">{c.nickname}</span>
             </p>
           )}
 
-          <div className={cx('relative w-full rounded-[22px] bg-[#f6e4dc]/80 px-4 pb-4', titleEn ? 'mt-9 pt-7' : 'mt-6 pt-4')}>
+          <div className={cx('relative w-full rounded-[22px] bg-[#f8e7e0] px-4 pb-4', titleEn ? 'mt-9' : 'mt-6 pt-4')}>
             {titleEn && (
-              <p className="absolute -top-[18px] left-1/2 max-w-[calc(100%-16px)] -translate-x-1/2 truncate rounded-full bg-[linear-gradient(180deg,#cf4526,#a52d14)] px-5 py-[7px] text-[13px] leading-none font-bold tracking-[0.2em] whitespace-nowrap text-white uppercase shadow-[0_6px_14px_-8px_rgb(154_42_18/0.7)] min-[380px]:px-7 min-[380px]:text-[14px]">
+              // Slanted ribbon tab straddling the box's top edge. In flow (not absolute) so a title too
+              // long for one line wraps and pushes the Thai title down instead of being cut off.
+              <p
+                className="relative mx-auto -mt-[17px] mb-2.5 w-fit max-w-[calc(100%+8px)] bg-[linear-gradient(100deg,#b8321a,#d24a2a)] px-6 py-[9px] leading-[1.25] font-bold tracking-[0.12em] text-balance text-white uppercase [clip-path:polygon(14px_0,100%_0,calc(100%-14px)_100%,0_100%)]"
+                // Shrinks with the card (cqw) and the title's length so it stays on one line where it can.
+                style={{ fontSize: `clamp(10px, calc((100cqw - 116px) / ${(titleEn.length * 0.88).toFixed(2)}), 14px)` }}
+              >
                 {titleEn}
               </p>
             )}
             {p ? (
               <>
-                <p className="text-[22px] leading-snug font-bold break-words text-ink min-[380px]:text-[24px]">{p.nameTh}</p>
-                {group && <p className="mt-0.5 text-[15.5px] break-words text-ink-2">{group}</p>}
+                <p className="text-[25px] leading-snug font-bold break-words text-ink min-[380px]:text-[28px]">{p.th}</p>
+                {group && (
+                  <p className="mt-1 flex items-center justify-center gap-2.5 text-[17.5px] text-ink-2 min-[380px]:gap-3">
+                    <span aria-hidden className="h-px max-w-12 min-w-3 flex-1 bg-brand/45" />
+                    <span className="min-w-0 break-words">{group}</span>
+                    <span aria-hidden className="h-px max-w-12 min-w-3 flex-1 bg-brand/45" />
+                  </p>
+                )}
               </>
             ) : alumni ? (
               <p className="text-[19px] font-bold">ศิษย์เก่าชมรม</p>
@@ -202,6 +236,13 @@ function VerifiedCard({ token, card: c }: { token: string; card: PublicCard }) {
               <p className="text-[15px] text-ink-2">สมาชิกชมรม · ไม่มีตำแหน่งในวาระนี้</p>
             )}
           </div>
+          {c.position && np && (
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-white/70 px-3.5 py-1.5 text-[14.5px] text-ink-2">
+              <span className="font-bold text-brand">{electTh}</span>
+              <span aria-hidden className="text-brand/40">·</span>
+              <span>{np.termTh}</span>
+            </p>
+          )}
         </div>
 
         <div className="mx-5 mt-5 h-px bg-brand/30 min-[380px]:mx-6" />
@@ -216,55 +257,16 @@ function VerifiedCard({ token, card: c }: { token: string; card: PublicCard }) {
         </div>
 
         <img
-          src="/brand/card-illustration.webp"
+          src="/brand/card-ribbon-campus.webp"
           alt=""
           aria-hidden
           width={880}
-          height={211}
-          className="-mt-1 block aspect-[880/211] w-full [mask-image:linear-gradient(180deg,transparent_0%,#000_28%)]"
+          height={194}
+          className="mt-1 block aspect-[880/194] w-full [mask-image:linear-gradient(180deg,transparent_0%,#000_22%)]"
         />
       </article>
       <Contacts contacts={c.contacts ?? []} />
     </>
-  );
-}
-
-/** Concentric arches behind the photo, echoing a campus gateway; fades out before the name. */
-function CardArches() {
-  const arches = [0, 1, 2, 3].map((i) => {
-    const r = 150 + i * 26;
-    const cy = 205;
-    return `M ${200 - r} 460 V ${cy} A ${r} ${r} 0 0 1 ${200 + r} ${cy} V 460`;
-  });
-  return (
-    <svg aria-hidden viewBox="0 0 400 460" className="pointer-events-none absolute inset-x-0 top-[60px] -z-10 w-full">
-      <defs>
-        <linearGradient id="ca-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.55" stopColor="#fff" />
-          <stop offset="0.9" stopColor="#000" />
-        </linearGradient>
-        <mask id="ca-mask">
-          <rect width="400" height="460" fill="url(#ca-fade)" />
-        </mask>
-        <linearGradient id="ca-left" gradientUnits="userSpaceOnUse" x1="0" y1="420" x2="160" y2="120">
-          <stop offset="0" stopColor="#e9805f" stopOpacity="0" />
-          <stop offset="0.45" stopColor="#d65a3b" stopOpacity="0.85" />
-          <stop offset="1" stopColor="#b8381c" />
-        </linearGradient>
-        <linearGradient id="ca-right" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#c0361a" />
-          <stop offset="1" stopColor="#e9805f" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <g mask="url(#ca-mask)" fill="none">
-        {arches.map((d, i) => (
-          <path key={i} d={d} stroke={i % 2 ? '#f6e6de' : '#f1dbd0'} strokeWidth={i % 2 ? 14 : 18} />
-        ))}
-        <path d="M 14 460 V 330 A 216 216 0 0 1 152 128" stroke="url(#ca-left)" strokeWidth="30" strokeLinecap="round" />
-        <circle cx="438" cy="330" r="104" stroke="#f3ddd2" strokeWidth="18" />
-        <circle cx="438" cy="330" r="80" fill="url(#ca-right)" />
-      </g>
-    </svg>
   );
 }
 

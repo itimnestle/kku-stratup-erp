@@ -1069,6 +1069,8 @@ var photoStore = env.storageDriver === "supabase" && env.supabaseServiceRoleKey 
 // server/p1/routes/cards.ts
 var cards = Router3();
 var TOKEN_RE = /^[A-Za-z0-9_-]{24}$/;
+var CARD_CDN_CACHE = "max-age=30, stale-while-revalidate=60";
+var PHOTO_CDN_CACHE = "max-age=300, stale-while-revalidate=60";
 function tokenParam(req) {
   const token = String(req.params.token ?? "");
   if (!TOKEN_RE.test(token)) throw new ApiError(404, "NOT_FOUND", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E1A\u0E31\u0E15\u0E23\u0E19\u0E35\u0E49 \u0E2B\u0E23\u0E37\u0E2D\u0E1A\u0E31\u0E15\u0E23\u0E16\u0E39\u0E01\u0E2D\u0E2D\u0E01\u0E43\u0E2B\u0E21\u0E48\u0E41\u0E25\u0E49\u0E27");
@@ -1076,18 +1078,19 @@ function tokenParam(req) {
 }
 cards.get(
   "/public/cards/:token",
-  rateLimit("public-card", 60, 6e4),
+  rateLimit("public-card", 600, 6e4),
   h(async (req, res) => {
     const token = tokenParam(req);
     const card = await withAnon(req, async (tx) => (await tx`select app_public.card(${token}) as c`)[0].c);
     if (!card) throw new ApiError(404, "NOT_FOUND", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E1A\u0E31\u0E15\u0E23\u0E19\u0E35\u0E49 \u0E2B\u0E23\u0E37\u0E2D\u0E1A\u0E31\u0E15\u0E23\u0E16\u0E39\u0E01\u0E2D\u0E2D\u0E01\u0E43\u0E2B\u0E21\u0E48\u0E41\u0E25\u0E49\u0E27");
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader("Vercel-CDN-Cache-Control", CARD_CDN_CACHE);
     ok(res, card);
   })
 );
 cards.get(
   "/public/cards/:token/photo",
-  rateLimit("public-card-photo", 60, 6e4),
+  rateLimit("public-card-photo", 600, 6e4),
   h(async (req, res) => {
     const token = tokenParam(req);
     const key = await withAnon(req, async (tx) => (await tx`select app_public.card_photo(${token}) as k`)[0].k);
@@ -1095,6 +1098,7 @@ cards.get(
     if (!data) throw new ApiError(404, "NOT_FOUND", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E23\u0E39\u0E1B");
     res.setHeader("Content-Type", "image/webp");
     res.setHeader("Cache-Control", "private, max-age=300");
+    res.setHeader("Vercel-CDN-Cache-Control", PHOTO_CDN_CACHE);
     res.setHeader("Content-Security-Policy", "default-src 'none'");
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
     res.send(data);

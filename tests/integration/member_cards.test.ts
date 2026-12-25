@@ -2,7 +2,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Sql } from 'postgres';
 import { as, freshDb, sqlState, type Actor } from '../helpers/db';
-import { addContact, buildWorld, type World } from './fixtures';
+import { addAppointment, addContact, addMember, buildWorld, type World } from './fixtures';
 
 let sql: Sql;
 let w: World;
@@ -60,7 +60,7 @@ describe('scanning (anon)', () => {
     expect(c?.position?.name_th).toBeTruthy();
     expect(Object.keys(c!).sort()).toEqual(
       ['checked_at', 'contacts', 'first_name_en', 'first_name_th', 'has_photo', 'honorific', 'issued_at', 'last_name_en', 'last_name_th',
-       'member_code', 'member_type', 'nickname', 'position', 'state', 'term'].sort()
+       'member_code', 'member_type', 'nickname', 'next_position', 'position', 'state', 'term'].sort()
     );
     const text = JSON.stringify(c);
     for (const secret of [w.secret.studentIdA, w.targetA.memberId]) expect(text).not.toContain(secret);
@@ -111,6 +111,24 @@ describe('scanning (anon)', () => {
     const c = await scan(null, token);
     expect(c?.state).toBe('ALUMNI');
     expect(c?.position).toBeNull();
+  });
+
+  it('shows a seat decided for the upcoming DRAFT term as next_position (025)', async () => {
+    const [nt] = await sql<{ id: string }[]>`
+      insert into public.academic_terms (code, name_th, name_en, starts_on, ends_on)
+      values ('TST-NEXT', 'วาระถัดไป (ทดสอบ)', 'Next term (test)', ${w.termEnd}::date, (${w.termEnd}::date + 365)) returning id`;
+    const elect = await addMember(sql, { nickname: 'ว่าที่' });
+    const plain = await addMember(sql, { nickname: 'ธรรมดา' });
+    const apptId = await addAppointment(sql, w, elect, 'EXE_PRESIDENT', {
+      termId: nt.id, startsOn: w.termEnd, endsOn: (await sql<{ d: string }[]>`select (${w.termEnd}::date + 365)::text d`)[0].d, status: 'PLANNED',
+    });
+    const e = await scan(null, (await issue(w.memberAdmin, elect)).token);
+    expect(e?.position).toBeNull();
+    expect(e?.next_position).toMatchObject({ name_th: 'ประธานชมรม', name_en: 'President', tier: 'EXECUTIVE', term_th: 'วาระถัดไป (ทดสอบ)' });
+    expect((await scan(null, (await issue(w.memberAdmin, plain)).token))?.next_position).toBeNull();
+    // A cancelled plan disappears from the card.
+    await sql`update public.member_appointments set status = 'CANCELLED', ended_reason = 'ทดสอบ' where id = ${apptId}`;
+    expect((await scan(null, (await issue(w.memberAdmin, elect)).token))?.next_position).toBeNull();
   });
 
   it('the photo follows the member\'s photo visibility', async () => {
